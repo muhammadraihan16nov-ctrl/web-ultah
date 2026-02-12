@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday - Taman Ajaib!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #d299c2 100%);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Bunga dan kupu-kupu animasi */
+        .garden {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ff6b6b 20%, #ffd93d 50%, #6bcf7f 80%);
+            border-radius: 50%;
+            animation: bloom 4s infinite ease-in-out;
+        }
+
+        @keyframes bloom {
+
+            0%,
+            100% {
+                transform: scale(0.5) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #a8edea);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation: flutter 6s infinite linear;
+        }
+
+        @keyframes flutter {
+            0% {
+                transform: translateX(0) translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateX(100px) translateY(-50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translateX(200px) translateY(0) rotate(180deg);
+            }
+
+            75% {
+                transform: translateX(100px) translateY(50px) rotate(270deg);
+            }
+
+            100% {
+                transform: translateX(0) translateY(0) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: magicAppear 2s ease-out;
+        }
+
+        @keyframes magicAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(180deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ffd93d;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .photo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #d299c2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .details {
+            font-size: 1.2em;
+            margin: 10px 0;
+            color: #6bcf7f;
+        }
+
+        .message {
+            font-size: 1.4em;
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #333;
+            animation: typeIn 3s steps(50, end);
+        }
+
+        @keyframes typeIn {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .wishlist {
+            background: #fed6e3;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 154, 158, 0.5);
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd93d;
+            border-radius: 50%;
+            animation: sparkle 1s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="garden" id="garden"></div>
+    <div class="container">
+        <div class="card">
+            <img src="jpg/logo rey web.png" alt="Foto [Nama Penerima]" class="photo">
+            <h1>Happy Birthday, RHN!</h1>
+            <div class="details">Tanggal ultah: [ 16 nov 2026]</div>
+            <div class="details">Umur Sekarang: [Umur Baru] tahun</div>
+            <div class="message">
+                [Pesan Pribadi dari Pengirim,rehan, Hai RHN, selamat ulang tahun! Kamu adalah sahabat
+                terbaikku, semoga tahun ini penuh petualangan dan kebahagiaan. Aku sayang kamu! 🎉🌸]
+            </div>
+            <div class="wishlist">
+                <strong>selamat sahabat terbaik ku </strong><br>
+
+            </div>
+            <button onclick="showSurprise()">Surprise!</button>
+        </div>
+    </div>
+    <audio id="music" src="https://example.com/happy-birthday-song.mp3" preload="auto"></audio>
+    <!-- Ganti dengan URL lagu HBD -->
+    <script>
+        // Generate bunga dan kupu-kupu
+        function createGarden() {
+            const garden = document.getElementById('garden');
+            // Bunga
+            for (let i = 0; i < 20; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.top = Math.random() * 100 + '%';
+                flower.style.animationDelay = Math.random() * 4 + 's';
+                garden.appendChild(flower);
+            }
+            // Kupu-kupu
+            for (let i = 0; i < 10; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.className = 'butterfly';
+                butterfly.style.left = Math.random() * 100 + '%';
+                butterfly.style.top = Math.random() * 100 + '%';
+                butterfly.style.animationDelay = Math.random() * 6 + 's';
+                garden.appendChild(butterfly);
+            }
+        }
+        createGarden();
+
+        // Putar musik
+        function playMusic() {
+            const music = document.getElementById('music');
+            music.play();
+        }
+
+        // Efek surprise dengan sparkle
+        function showSurprise() {
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 1 + 's';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+            alert('Surprise! Kamu luar biasa! 🎊');
+        }
+    </script>
+</body>
+
+</html>
